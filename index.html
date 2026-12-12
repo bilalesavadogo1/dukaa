@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Créez votre boutique en ligne. Recevez les commandes directement sur WhatsApp.">
+  <title>Dukaa — Votre boutique en ligne, simplement</title>
+  <link rel="icon" href="assets/dukaa-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="marketing">
+<header class="site-header wrap">
+  <a class="brand" href="index.html"><img src="assets/dukaa-logo.svg" alt="" width="34" height="34"><span>dukaa</span></a>
+  <nav><a href="#fonctionnement">Comment ça marche</a><a href="#tarif">Tarif</a><a class="button button-small" href="app.html">Créer ma boutique</a></nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">POUR LES COMMERCES QUI VEULENT GRANDIR</p>
+      <h1>Votre boutique en ligne.<br><span>Les commandes arrivent sur WhatsApp.</span></h1>
+      <p class="lead">Présentez vos produits, partagez votre lien et recevez les commandes directement sur votre téléphone. Pas besoin de savoir coder.</p>
+      <div class="hero-actions"><a class="button" href="app.html">Créer ma boutique</a><span class="muted">14 jours gratuits · Sans carte bancaire</span></div>
+      <p class="trust-line">Vous encaissez directement. Dukaa ne touche jamais l’argent de vos clients.</p>
+    </div>
+    <div class="demo-wrap" aria-label="Aperçu d'une boutique Dukaa">
+      <div class="phone">
+        <div class="phone-top"><span></span><span></span><span></span></div>
+        <div class="demo-shop">
+          <div class="demo-shop-head"><div class="demo-avatar">M</div><div><strong>Maison Malia</strong><small>Goma · Ouvert</small></div></div>
+          <div class="demo-banner"><small>BIENVENUE CHEZ</small><h2>Maison Malia</h2><p>Les essentiels de la maison.</p></div>
+          <div class="demo-products">
+            <div class="demo-product"><div class="demo-tile tile-a">C</div><div><b>Chaise en bois</b><small>Solide et confortable</small><strong>18 000 FC</strong></div></div>
+            <div class="demo-product"><div class="demo-tile tile-b">L</div><div><b>Lampe de table</b><small>Un éclairage doux</small><strong>12 500 FC</strong></div></div>
+          </div>
+          <div class="demo-order">Voir le panier · 30 500 FC</div>
+        </div>
+      </div>
+      <div class="demo-caption">Une vitrine claire, même sur téléphone.</div>
+    </div>
+  </section>
+  <section class="section wrap" id="fonctionnement">
+    <p class="eyebrow">C’EST SIMPLE</p><h2>Votre boutique prête en trois étapes.</h2>
+    <div class="steps">
+      <article><span class="step-number">01</span><h3>Créez votre boutique</h3><p>Inscrivez-vous, donnez un nom à votre commerce et ajoutez votre numéro WhatsApp.</p></article>
+      <article><span class="step-number">02</span><h3>Ajoutez vos produits</h3><p>Ajoutez des photos, des prix et une description. Choisissez les couleurs de votre vitrine.</p></article>
+      <article><span class="step-number">03</span><h3>Partagez votre lien</h3><p>Vos clients consultent le catalogue et vous envoient leurs commandes sur WhatsApp.</p></article>
+    </div>
+  </section>
+  <section class="statement">
+    <div class="wrap statement-inner"><p class="eyebrow">VOTRE ARGENT RESTE CHEZ VOUS</p><h2>Le client vous paie directement.</h2><p>Dukaa transmet la commande. Vous choisissez comment le client vous règle : espèces, mobile money ou autre moyen convenu avec lui.</p></div>
+  </section>
+  <section class="section wrap pricing" id="tarif">
+    <div><p class="eyebrow">UN TARIF SANS SURPRISE</p><h2>Commencez gratuitement.</h2><p class="lead">Testez toutes les fonctions pendant 14 jours. Aucun paiement demandé au départ.</p></div>
+    <div class="price-card"><span class="price-label">APRÈS L’ESSAI</span><div class="price">10 000 <small>F / mois</small></div><p>Une boutique en ligne et un tableau de bord pour gérer vos commandes.</p><a class="button button-full" href="app.html">Créer ma boutique</a><small class="muted">L’abonnement Dukaa se règle séparément.</small></div>
+  </section>
+  <section class="section wrap faq">
+    <p class="eyebrow">QUESTIONS COURANTES</p><h2>Vous voulez en savoir plus ?</h2>
+    <details><summary>Est-ce que mes clients doivent installer une application ?</summary><p>Non. Ils ouvrent simplement le lien de votre boutique dans leur navigateur.</p></details>
+    <details><summary>Est-ce que Dukaa encaisse l’argent des clients ?</summary><p>Non. Le client paie directement le commerçant. Dukaa ne conserve aucun paiement de commande.</p></details>
+    <details><summary>Que se passe-t-il après les 14 jours gratuits ?</summary><p>L’abonnement est de 10 000 F par mois. Vous pourrez régler votre abonnement depuis votre espace commerçant.</p></details>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/dukaa-logo.svg" alt="" width="28" height="28"><span>dukaa</span></a><span>Les commerces locaux, en ligne.</span><span>© <span id="year"></span> Dukaa</span></div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body></html>

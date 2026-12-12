@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique — Dukaa</title><link rel="icon" href="assets/dukaa-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/supabase.js"></script></head>
+<body class="storefront">
+<header class="store-header"><a class="brand" href="index.html"><img src="assets/dukaa-logo.svg" alt="" width="30" height="30"><span>dukaa</span></a><span class="powered">Boutique en ligne</span></header>
+<main id="store-root" class="store-main"><div class="loading-state">Chargement de la boutique…</div></main>
+<div id="cart-bar" class="cart-bar hidden"><div><strong id="cart-count">0 article</strong><small id="cart-total"></small></div><button class="button" id="open-cart">Voir le panier</button></div>
+<dialog id="cart-dialog" class="modal cart-modal"><form id="checkout-form" class="modal-card">
+<div class="panel-heading"><h2>Votre commande</h2><button type="button" class="icon-button" data-close="cart-dialog" aria-label="Fermer">×</button></div>
+<div id="cart-lines"></div><div class="checkout-totals"><div><span>Sous-total</span><strong id="checkout-subtotal"></strong></div><div><span>Livraison</span><strong>À convenir avec le commerçant</strong></div><div class="total-line"><span>Total provisoire</span><strong id="checkout-total"></strong></div></div>
+<label>Votre nom<input id="customer-name" maxlength="100" required></label><label>Téléphone<input id="customer-phone" maxlength="30" required></label><label>Adresse / lieu de livraison<input id="customer-address" maxlength="250"></label><label>Remarque<textarea id="customer-note" rows="2" maxlength="500"></textarea></label>
+<p class="tiny muted">La livraison et son éventuel coût sont confirmés directement avec le commerçant sur WhatsApp.</p><p id="checkout-message" class="form-message"></p><button class="button button-full" id="place-order" type="submit">Envoyer la commande sur WhatsApp</button>
+</form></dialog>
+<footer class="store-footer"><span>Propulsé par <strong>dukaa</strong></span></footer>
+<script src="js/store.js"></script></body></html>

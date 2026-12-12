@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace commerçant — Dukaa</title>
+<link rel="icon" href="assets/dukaa-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script>
+</head>
+<body class="app-body">
+<div id="auth-screen" class="auth-layout">
+  <a class="brand auth-brand" href="index.html"><img src="assets/dukaa-logo.svg" alt="" width="36" height="36"><span>dukaa</span></a>
+  <section class="auth-card">
+    <p class="eyebrow">ESPACE COMMERÇANT</p><h1 id="auth-title">Votre boutique commence ici.</h1>
+    <p class="muted" id="auth-subtitle">Connectez-vous ou créez votre compte Dukaa.</p>
+    <form id="auth-form">
+      <label>Adresse e-mail<input type="email" id="auth-email" autocomplete="email" required></label>
+      <label>Mot de passe<input type="password" id="auth-password" minlength="8" autocomplete="current-password" required></label>
+      <button class="button button-full" id="auth-submit">Se connecter</button>
+    </form>
+    <div class="auth-links"><button class="text-button" id="toggle-auth">Créer un compte</button><button class="text-button" id="forgot-password">Mot de passe oublié</button></div>
+    <p class="form-message" id="auth-message" role="status"></p>
+    <p class="tiny muted">En créant un compte, vous acceptez les conditions d’utilisation de Dukaa.</p>
+  </section>
+</div>
+
+<div id="setup-screen" class="auth-layout hidden">
+  <a class="brand auth-brand" href="index.html"><img src="assets/dukaa-logo.svg" alt="" width="36" height="36"><span>dukaa</span></a>
+  <section class="auth-card setup-card">
+    <p class="eyebrow">VOTRE PREMIÈRE BOUTIQUE</p><h1>Commençons par l’essentiel.</h1>
+    <p class="muted">Vous pourrez compléter les autres informations depuis votre tableau de bord.</p>
+    <form id="setup-form">
+      <label>Nom du commerce<input id="shop-name" maxlength="80" required placeholder="Ex. Boutique Malia"></label>
+      <label>WhatsApp au format international<input id="shop-whatsapp" required placeholder="+243XXXXXXXXX"><small>Ajoutez l’indicatif du pays, sans espace si possible.</small></label>
+      <label>Devise<select id="shop-currency"><option value="CDF">CDF — Franc congolais</option><option value="USD">USD — Dollar américain</option><option value="XAF">XAF — Franc CFA</option><option value="XOF">XOF — Franc CFA</option><option value="KES">KES — Shilling kényan</option><option value="RWF">RWF — Franc rwandais</option><option value="UGX">UGX — Shilling ougandais</option><option value="TZS">TZS — Shilling tanzanien</option><option value="BIF">BIF — Franc burundais</option><option value="NGN">NGN — Naira</option><option value="GHS">GHS — Cedi</option></select></label>
+      <button class="button button-full">Créer ma boutique</button>
+    </form><p class="form-message" id="setup-message" role="status"></p>
+  </section>
+</div>
+
+<div id="dashboard" class="dashboard hidden">
+  <aside class="sidebar">
+    <a class="brand side-brand" href="index.html"><img src="assets/dukaa-logo.svg" alt="" width="32" height="32"><span>dukaa</span></a>
+    <div class="side-shop"><span class="side-avatar" id="side-avatar">D</span><div><strong id="side-shop-name">Ma boutique</strong><small id="side-shop-slug">dukaa</small></div></div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="overview">Vue d’ensemble</button>
+      <button class="nav-item" data-view="orders">Commandes <span id="new-order-count" class="nav-count"></span></button>
+      <button class="nav-item" data-view="products">Produits</button>
+      <button class="nav-item" data-view="shop">Ma boutique</button>
+      <button class="nav-item" data-view="subscription">Abonnement</button>
+    </nav>
+    <div class="side-bottom"><a href="index.html">Voir Dukaa</a><button id="logout" class="text-button">Se déconnecter</button></div>
+  </aside>
+  <main class="dash-main">
+    <header class="dash-top"><div><p class="eyebrow">ESPACE COMMERÇANT</p><h1 id="view-title">Vue d’ensemble</h1></div><a class="button button-small" id="view-store-link" href="#" target="_blank" rel="noopener">Voir ma boutique</a></header>
+    <div id="dashboard-message" class="notice hidden" role="status"></div>
+    <section id="view-overview" class="dash-view">
+      <div class="metric-grid">
+        <article class="metric-card"><span>Commandes aujourd’hui</span><strong id="metric-orders">0</strong></article>
+        <article class="metric-card"><span>Ventes aujourd’hui</span><strong id="metric-sales">—</strong></article>
+        <article class="metric-card"><span>Ventes des 7 derniers jours</span><strong id="metric-week">—</strong></article>
+        <article class="metric-card"><span>Panier moyen</span><strong id="metric-average">—</strong></article>
+      </div>
+      <div class="panel chart-panel"><div class="panel-heading"><div><h2>Activité récente</h2><p class="muted">Ventes des sept derniers jours</p></div></div><div id="sales-chart" class="sales-chart" aria-label="Graphique des ventes sur sept jours"></div></div>
+      <div class="panel"><div class="panel-heading"><h2>Dernières commandes</h2><button class="text-button" data-goto="orders">Toutes les commandes</button></div><div id="recent-orders" class="table-wrap"></div></div>
+    </section>
+    <section id="view-orders" class="dash-view hidden">
+      <div class="toolbar"><select id="order-filter" aria-label="Filtrer les commandes"><option value="all">Tous les statuts</option><option value="nouvelle">Nouvelles</option><option value="en_preparation">En préparation</option><option value="livree">Livrées</option><option value="annulee">Annulées</option></select><span id="orders-total" class="muted"></span></div>
+      <div class="panel"><div id="orders-list" class="table-wrap"></div></div>
+    </section>
+    <section id="view-products" class="dash-view hidden">
+      <div class="toolbar"><p class="muted">Gérez les articles affichés dans votre vitrine.</p><button class="button" id="add-product">Ajouter un produit</button></div>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+    <section id="view-shop" class="dash-view hidden">
+      <div class="settings-grid">
+        <form class="panel settings-form" id="shop-form"><h2>Informations de la boutique</h2>
+          <label>Nom<input id="edit-shop-name" maxlength="80" required></label>
+          <label>Description<textarea id="edit-shop-description" rows="3" maxlength="300"></textarea></label>
+          <label>Ville<input id="edit-shop-city" maxlength="80"></label>
+          <label>Numéro WhatsApp<input id="edit-shop-whatsapp" required></label>
+          <label>Logo de la boutique<input type="file" id="shop-logo" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG ou WebP, 2 Mo maximum.</small></label>
+          <label>Couleur principale<div class="color-options" id="color-options"></div></label>
+          <label>Apparence<select id="edit-shop-mode"><option value="clair">Clair</option><option value="sombre">Sombre</option></select></label>
+          <button class="button">Enregistrer les modifications</button><p class="form-message" id="shop-message"></p>
+        </form>
+        <div class="panel preview-panel"><h2>Aperçu</h2><div id="shop-preview" class="preview-store"></div><div class="share-actions"><button class="button button-secondary" id="copy-store-link">Copier le lien</button><button class="button button-secondary" id="share-store">Partager sur WhatsApp</button></div><div id="qr-code" class="qr-code"></div><button class="text-button" id="print-qr">Imprimer le QR code</button></div>
+      </div>
+    </section>
+    <section id="view-subscription" class="dash-view hidden">
+      <div class="panel subscription-panel"><p class="eyebrow">VOTRE ABONNEMENT</p><h2 id="subscription-title">Essai gratuit</h2><p id="subscription-description"></p><div class="price">10 000 <small>F / mois</small></div><p class="muted">Le paiement de l’abonnement Dukaa est distinct des paiements que vos clients vous font.</p><button class="button" id="pay-subscription">Payer mon abonnement</button><p class="tiny muted">Le bouton sera relié à votre moyen de paiement lors de la mise en service.</p></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="product-dialog" class="modal">
+  <form id="product-form" method="dialog" class="modal-card">
+    <div class="panel-heading"><h2 id="product-dialog-title">Ajouter un produit</h2><button type="button" class="icon-button" data-close="product-dialog" aria-label="Fermer">×</button></div>
+    <input type="hidden" id="product-id">
+    <label>Nom du produit<input id="product-name" maxlength="100" required></label>
+    <label>Description<textarea id="product-description" rows="3" maxlength="500"></textarea></label>
+    <div class="form-row"><label>Prix (nombre entier)<input id="product-price" type="number" min="1" step="1" required></label><label>Catégorie<input id="product-category" maxlength="60"></label></div>
+    <label>Photo<input id="product-photo" type="file" accept="image/png,image/jpeg,image/webp"><small>2 Mo maximum. La photo est stockée dans votre espace.</small></label>
+    <label class="checkbox-label"><input id="product-active" type="checkbox" checked> Visible dans ma boutique</label>
+    <p class="form-message" id="product-message"></p><div class="modal-actions"><button type="button" class="button button-secondary" data-close="product-dialog">Annuler</button><button class="button" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+<script src="js/app.js"></script>
+</body></html>

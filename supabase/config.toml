@@ -1,0 +1,4 @@
+# Configuration Supabase CLI du projet Dukaa.
+# La fonction notifier exige une session utilisateur valide (JWT).
+[functions.notifier]
+verify_jwt = true
